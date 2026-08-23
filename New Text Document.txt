@@ -1,0 +1,8 @@
+1161714380361120  Phone Number ID
+1004344618877280   WhatsApp Business Account ID
+Access Token   EAANcC5wAQ0MBRZCmCcHuftd4gLoIr1FAxSOp7cvPh2k5oJRknsAco5XSZAbERM9m526PGJehYaSqbBqVjbBGufNfxEb4CCOPqvFl0mEAuJ3yDRepGhp7GbINeSpHVvBBds4zhAOUUAEgH1MWPO2w1J3lv72gajPZAXV1EuFL0R9OcjDaKvIYkYXkywxJO6YaBG3X73BNeOOXc5DnNpjGI0JQWVY7z2PYeAHKel0guumCNvT0O1Yee6b6sJe8gmW4HDlQlEKtvAgMzr07THnONhOBwZDZD
+
+enok_verify_123   Verify Token
+ https://wrecking-nervy-unsecured.ngrok-free.dev/api/whatsapp/webhook?hub.mode=subscribe&hub.verify_token=enok_verify_123&hub.challenge=12345 ngrock url
+
+Register 6 DIGIHT 200409

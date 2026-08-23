@@ -1,0 +1,609 @@
+[
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.ActionHandoffsController",
+    "Method": "GetSettings",
+    "RelativePath": "api/action-handoffs",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.ActionHandoffsController",
+    "Method": "SaveSettings",
+    "RelativePath": "api/action-handoffs",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "WhatsAppAIBusiness.Api.DTOs.ActionHandoffs.SaveActionHandoffDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.AuthController",
+    "Method": "CreateSuperAdmin",
+    "RelativePath": "api/Auth/create-super-admin",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "WhatsAppAIBusiness.Api.DTOs.Auth.CreateSuperAdminDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.AuthController",
+    "Method": "Login",
+    "RelativePath": "api/Auth/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "WhatsAppAIBusiness.Api.DTOs.Auth.LoginRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.BookingHandoffController",
+    "Method": "GetSettings",
+    "RelativePath": "api/booking-handoff",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.BookingHandoffController",
+    "Method": "SaveSettings",
+    "RelativePath": "api/booking-handoff",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "WhatsAppAIBusiness.Api.DTOs.Booking.SaveBookingHandoffSettingsDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.BusinessKnowledgeController",
+    "Method": "SaveAnswers",
+    "RelativePath": "api/business-knowledge/answers",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "answers",
+        "Type": "System.Collections.Generic.List\u00601[[WhatsAppAIBusiness.Api.DTOs.Knowledge.SaveAnswerDto, WhatsAppAIBusiness.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.BusinessKnowledgeController",
+    "Method": "GetAnswers",
+    "RelativePath": "api/business-knowledge/answers",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.BusinessKnowledgeController",
+    "Method": "GetProgress",
+    "RelativePath": "api/business-knowledge/progress",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.BusinessKnowledgeController",
+    "Method": "GetQuestions",
+    "RelativePath": "api/business-knowledge/questions",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.BusinessProfileController",
+    "Method": "Get",
+    "RelativePath": "api/business-profile",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.BusinessProfileController",
+    "Method": "Save",
+    "RelativePath": "api/business-profile",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "WhatsAppAIBusiness.Api.DTOs.BusinessProfile.BusinessProfileDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.BusinessProfileController",
+    "Method": "ResetDemo",
+    "RelativePath": "api/business-profile/reset-demo",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.DashboardController",
+    "Method": "GetSetupStatus",
+    "RelativePath": "api/dashboard/setup-status",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Program\u002B\u003C\u003Ec",
+    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_6",
+    "RelativePath": "api/debug/config",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.TenantKnowledgeDebugController",
+    "Method": "GetTenantKnowledge",
+    "RelativePath": "api/debug/tenant-knowledge",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.DemoController",
+    "Method": "GetRetailSuggestions",
+    "RelativePath": "api/demo/retail-suggestions",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.IndustryFlowsController",
+    "Method": "GetForCurrentTenant",
+    "RelativePath": "api/industry-flows",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.IndustryFlowsController",
+    "Method": "GetAll",
+    "RelativePath": "api/industry-flows/all",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.MenuOptionsController",
+    "Method": "Get",
+    "RelativePath": "api/menu-options",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.MenuOptionsController",
+    "Method": "Save",
+    "RelativePath": "api/menu-options",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "options",
+        "Type": "System.Collections.Generic.List\u00601[[WhatsAppAIBusiness.Api.DTOs.MenuOptions.MenuOptionDto, WhatsAppAIBusiness.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.MenuOptionsController",
+    "Method": "ResetDefault",
+    "RelativePath": "api/menu-options/reset-default",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.TenantAnswersController",
+    "Method": "GenerateDraftAnswers",
+    "RelativePath": "api/tenant-answers/generate-draft",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "WhatsAppAIBusiness.Api.DTOs.Knowledge.GenerateDraftAnswersRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.TenantFlowCustomizationsController",
+    "Method": "Get",
+    "RelativePath": "api/tenant-flow-customizations",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.TenantFlowCustomizationsController",
+    "Method": "Save",
+    "RelativePath": "api/tenant-flow-customizations",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "System.Collections.Generic.List\u00601[[WhatsAppAIBusiness.Api.DTOs.IndustryFlows.TenantFlowCustomizationDto, WhatsAppAIBusiness.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.TenantFlowCustomizationsController",
+    "Method": "ResetDefault",
+    "RelativePath": "api/tenant-flow-customizations/reset-default",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.TenantBusinessSetupController",
+    "Method": "GetBusinessSetup",
+    "RelativePath": "api/tenant/business-setup",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.TenantBusinessSetupController",
+    "Method": "UpdateBusinessSetup",
+    "RelativePath": "api/tenant/business-setup",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "WhatsAppAIBusiness.Api.DTOs.Tenants.UpdateTenantBusinessSetupDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.TenantsController",
+    "Method": "CreateTenant",
+    "RelativePath": "api/Tenants",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "WhatsAppAIBusiness.Api.DTOs.Tenants.CreateTenantDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.TenantsController",
+    "Method": "GetTenants",
+    "RelativePath": "api/Tenants",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.TenantsController",
+    "Method": "GetTenant",
+    "RelativePath": "api/Tenants/{tenantId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "tenantId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.TenantsController",
+    "Method": "UpdateTenantStatus",
+    "RelativePath": "api/Tenants/{tenantId}/status",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "tenantId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "WhatsAppAIBusiness.Api.DTOs.Tenants.UpdateTenantStatusDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.TestChatController",
+    "Method": "Ask",
+    "RelativePath": "api/test-chat/ask",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "WhatsAppAIBusiness.Api.DTOs.Chat.TestChatRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.TestChatController",
+    "Method": "History",
+    "RelativePath": "api/test-chat/history",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.WhatsAppSettingsController",
+    "Method": "GetSettings",
+    "RelativePath": "api/whatsapp-settings",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.WhatsAppSettingsController",
+    "Method": "SaveSettings",
+    "RelativePath": "api/whatsapp-settings",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "WhatsAppAIBusiness.Api.DTOs.WhatsApp.SaveWhatsAppSettingsDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.WhatsAppSettingsController",
+    "Method": "GetRecentMessages",
+    "RelativePath": "api/whatsapp-settings/messages",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.WhatsAppSettingsController",
+    "Method": "SendTestMessage",
+    "RelativePath": "api/whatsapp-settings/send-test-message",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "WhatsAppAIBusiness.Api.DTOs.WhatsApp.SendTestWhatsAppMessageDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.WhatsAppMessagesController",
+    "Method": "GetMessages",
+    "RelativePath": "api/whatsapp/messages",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "take",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.WhatsAppSettingsController",
+    "Method": "GetSettings",
+    "RelativePath": "api/whatsapp/settings",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.WhatsAppSettingsController",
+    "Method": "SaveSettings",
+    "RelativePath": "api/whatsapp/settings",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "WhatsAppAIBusiness.Api.DTOs.WhatsApp.SaveWhatsAppSettingsDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.WhatsAppSettingsController",
+    "Method": "GetRecentMessages",
+    "RelativePath": "api/whatsapp/settings/messages",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.WhatsAppSettingsController",
+    "Method": "SendTestMessage",
+    "RelativePath": "api/whatsapp/settings/send-test-message",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "WhatsAppAIBusiness.Api.DTOs.WhatsApp.SendTestWhatsAppMessageDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.WhatsAppWebhookController",
+    "Method": "VerifyWebhook",
+    "RelativePath": "api/whatsapp/webhook",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "hub.mode",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "hub.verify_token",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "hub.challenge",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.WhatsAppWebhookController",
+    "Method": "ReceiveWebhook",
+    "RelativePath": "api/whatsapp/webhook",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "payload",
+        "Type": "System.Text.Json.JsonElement",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WhatsAppAIBusiness.Api.Controllers.WhatsAppWebhookController",
+    "Method": "Ping",
+    "RelativePath": "api/whatsapp/webhook/ping",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]

@@ -1,0 +1,281 @@
+Using launch settings from \\WIN-L5P4VHG1LF0\Students$\UT010308\AI Chatbot\WhatsAppAIBusiness.Api\Properties\launchSettings.json...
+info: WhatsAppAIBusiness.Api[0]
+      Gemini API Key configured: True
+info: WhatsAppAIBusiness.Api[0]
+      Gemini Model: gemini-3.5-flash
+info: WhatsAppAIBusiness.Api.Services.DatabaseSchemaInitializer[0]
+      Database schema initializer started. script=12_GenericMultiBusinessPlatform.sql batchCount=8
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (13ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      /*
+          12_GenericMultiBusinessPlatform.sql
+          Safe migration for generic multi-business WhatsApp AI platform support.
+          - Does not drop tables.
+          - Does not delete data.
+          - Keeps existing BusinessKnowledgeQuestions and BusinessKnowledgeAnswers.
+          - Converts BusinessKnowledgeQuestions into a reusable master question bank.
+      */
+      
+      IF COL_LENGTH('dbo.Tenants', 'BusinessType') IS NULL
+      BEGIN
+          ALTER TABLE dbo.Tenants ADD BusinessType NVARCHAR(150) NULL;
+      END
+      
+      IF COL_LENGTH('dbo.Tenants', 'Industry') IS NULL
+      BEGIN
+          ALTER TABLE dbo.Tenants ADD Industry NVARCHAR(150) NULL;
+      END
+      
+      IF COL_LENGTH('dbo.Tenants', 'BusinessDescription') IS NULL
+      BEGIN
+          ALTER TABLE dbo.Tenants ADD BusinessDescription NVARCHAR(1000) NULL;
+      END
+      
+      IF COL_LENGTH('dbo.Tenants', 'SetupStatus') IS NULL
+      BEGIN
+          ALTER TABLE dbo.Tenants ADD SetupStatus NVARCHAR(50) NULL CONSTRAINT DF_Tenants_SetupStatus DEFAULT 'Manual';
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE dbo.Tenants
+      SET SetupStatus = 'Manual'
+      WHERE SetupStatus IS NULL;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      IF COL_LENGTH('dbo.BusinessKnowledgeQuestions', 'BusinessType') IS NULL
+      BEGIN
+          ALTER TABLE dbo.BusinessKnowledgeQuestions ADD BusinessType NVARCHAR(100) NULL;
+      END
+      
+      IF COL_LENGTH('dbo.BusinessKnowledgeQuestions', 'SortOrder') IS NULL
+      BEGIN
+          ALTER TABLE dbo.BusinessKnowledgeQuestions ADD SortOrder INT NOT NULL CONSTRAINT DF_BusinessKnowledgeQuestions_SortOrder DEFAULT 0;
+      END
+      
+      IF COL_LENGTH('dbo.BusinessKnowledgeQuestions', 'IsCommon') IS NULL
+      BEGIN
+          ALTER TABLE dbo.BusinessKnowledgeQuestions ADD IsCommon BIT NOT NULL CONSTRAINT DF_BusinessKnowledgeQuestions_IsCommon DEFAULT 1;
+      END
+      
+      IF COL_LENGTH('dbo.BusinessKnowledgeQuestions', 'IsRequired') IS NULL
+      BEGIN
+          ALTER TABLE dbo.BusinessKnowledgeQuestions ADD IsRequired BIT NOT NULL CONSTRAINT DF_BusinessKnowledgeQuestions_IsRequired DEFAULT 0;
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE dbo.BusinessKnowledgeQuestions
+      SET BusinessType = 'Common'
+      WHERE BusinessType IS NULL OR LTRIM(RTRIM(BusinessType)) = '';
+      
+      UPDATE dbo.BusinessKnowledgeQuestions
+      SET Category = 'General'
+      WHERE Category IS NULL OR LTRIM(RTRIM(Category)) = '';
+      
+      UPDATE dbo.BusinessKnowledgeQuestions
+      SET SortOrder = DisplayOrder
+      WHERE SortOrder = 0 AND DisplayOrder IS NOT NULL AND DisplayOrder <> 0;
+      
+      UPDATE dbo.BusinessKnowledgeQuestions
+      SET DisplayOrder = SortOrder
+      WHERE (DisplayOrder IS NULL OR DisplayOrder = 0) AND SortOrder <> 0;
+      
+      UPDATE dbo.BusinessKnowledgeQuestions
+      SET IsCommon = CASE WHEN BusinessType = 'Common' THEN 1 ELSE 0 END;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      IF OBJECT_ID('dbo.BusinessTypeQuestionTemplates', 'U') IS NULL
+      BEGIN
+          CREATE TABLE dbo.BusinessTypeQuestionTemplates
+          (
+              BusinessTypeQuestionTemplateId INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+              BusinessType NVARCHAR(100) NOT NULL,
+              QuestionText NVARCHAR(500) NOT NULL,
+              Category NVARCHAR(100) NOT NULL,
+              SortOrder INT NOT NULL,
+              IsRequired BIT NOT NULL CONSTRAINT DF_BusinessTypeQuestionTemplates_IsRequired DEFAULT 0,
+              IsActive BIT NOT NULL CONSTRAINT DF_BusinessTypeQuestionTemplates_IsActive DEFAULT 1
+          );
+      
+          CREATE INDEX IX_BusinessTypeQuestionTemplates_BusinessType
+              ON dbo.BusinessTypeQuestionTemplates(BusinessType);
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      IF OBJECT_ID('dbo.ActionHandoffs', 'U') IS NULL
+      BEGIN
+          CREATE TABLE dbo.ActionHandoffs
+          (
+              ActionHandoffId INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+              TenantId INT NOT NULL,
+              ActionType NVARCHAR(50) NOT NULL,
+              Label NVARCHAR(150) NOT NULL,
+              ServiceName NVARCHAR(150) NULL,
+              ActionUrl NVARCHAR(1000) NOT NULL,
+              TriggerKeywords NVARCHAR(1000) NULL,
+              IsEnabled BIT NOT NULL CONSTRAINT DF_ActionHandoffs_IsEnabled DEFAULT 0,
+              CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_ActionHandoffs_CreatedAt DEFAULT GETDATE(),
+              UpdatedAt DATETIME2 NULL,
+              CONSTRAINT FK_ActionHandoffs_Tenants FOREIGN KEY (TenantId) REFERENCES dbo.Tenants(TenantId)
+          );
+      
+          CREATE INDEX IX_ActionHandoffs_TenantId_ActionType
+              ON dbo.ActionHandoffs(TenantId, ActionType);
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (16ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      DECLARE @Questions TABLE
+      (
+          BusinessType NVARCHAR(100),
+          QuestionText NVARCHAR(500),
+          Category NVARCHAR(100),
+          SortOrder INT,
+          IsRequired BIT
+      );
+      
+      INSERT INTO @Questions (BusinessType, QuestionText, Category, SortOrder, IsRequired)
+      VALUES
+      ('Common', 'What is your business name?', 'Business Basic Details', 10, 1),
+      ('Common', 'What services do you offer?', 'Business Basic Details', 20, 1),
+      ('Common', 'What are your opening hours?', 'Business Basic Details', 30, 1),
+      ('Common', 'Where are you located?', 'Business Basic Details', 40, 1),
+      ('Common', 'What is your contact number?', 'Business Basic Details', 50, 1),
+      ('Common', 'What payment methods do you accept?', 'Business Basic Details', 60, 0),
+      ('Common', 'What should AI say if it does not know the answer?', 'AI Support Rules', 70, 1),
+      ('Salon', 'How can customers book an appointment?', 'Salon', 110, 1),
+      ('Salon', 'What salon services do you provide?', 'Salon', 120, 1),
+      ('Salon', 'What are your service prices?', 'Salon', 130, 0),
+      ('Salon', 'Do you accept walk-ins?', 'Salon', 140, 0),
+      ('Salon', 'What staff or stylist details should customers know?', 'Salon', 150, 0),
+      ('Restaurant', 'What food items or menu categories do you offer?', 'Restaurant', 210, 1),
+      ('Restaurant', 'Do you provide delivery?', 'Restaurant', 220, 0),
+      ('Restaurant', 'How can customers place an order?', 'Restaurant', 230, 1),
+      ('Restaurant', 'What are your popular items?', 'Restaurant', 240, 0),
+      ('Restaurant', 'Do you accept cash on delivery or online payment?', 'Restaurant', 250, 0),
+      ('Playzone', 'How can customers book a playzone slot?', 'Playzone', 310, 1),
+      ('Playzone', 'What age group is allowed?', 'Playzone', 320, 0),
+      ('Playzone', 'What is the price or package?', 'Playzone', 330, 0),
+      ('Playzone', 'How many kids can join per slot?', 'Playzone', 340, 0),
+      ('Playzone', 'What rules should parents know?', 'Playzone', 350, 0),
+      ('Hotel', 'What room types are available?', 'Hotel', 410, 1),
+      ('Hotel', 'How can customers reserve rooms?', 'Hotel', 420, 1),
+      ('Hotel', 'What are check-in and check-out times?', 'Hotel', 430, 0),
+      ('Hotel', 'What facilities are available?', 'Hotel', 440, 0),
+      ('Hotel', 'What payment or cancellation rules apply?', 'Hotel', 450, 0),
+      ('Tuition', 'What subjects do you teach?', 'Tuition', 510, 1),
+      ('Tuition', 'What grades or age groups do you support?', 'Tuition', 520, 0),
+      ('Tuition', 'What are the class schedules?', 'Tuition', 530, 0),
+      ('Tuition', 'What are the fees?', 'Tuition', 540, 0),
+      ('Tuition', 'How can students join?', 'Tuition', 550, 1);
+      
+      INSERT INTO dbo.BusinessKnowledgeQuestions
+      (
+          Category,
+          QuestionText,
+          DisplayOrder,
+          SortOrder,
+          IsActive,
+          BusinessType,
+          IsCommon,
+          IsRequired
+      )
+      SELECT
+          q.Category,
+          q.QuestionText,
+          q.SortOrder,
+          q.SortOrder,
+          1,
+          q.BusinessType,
+          CASE WHEN q.BusinessType = 'Common' THEN 1 ELSE 0 END,
+          q.IsRequired
+      FROM @Questions q
+      WHERE NOT EXISTS
+      (
+          SELECT 1
+          FROM dbo.BusinessKnowledgeQuestions existing
+          WHERE LOWER(LTRIM(RTRIM(existing.QuestionText))) = LOWER(LTRIM(RTRIM(q.QuestionText)))
+            AND COALESCE(NULLIF(LTRIM(RTRIM(existing.BusinessType)), ''), 'Common') = q.BusinessType
+      );
+      
+      INSERT INTO dbo.BusinessTypeQuestionTemplates (BusinessType, QuestionText, Category, SortOrder, IsRequired, IsActive)
+      SELECT q.BusinessType, q.QuestionText, q.Category, q.SortOrder, q.IsRequired, 1
+      FROM @Questions q
+      WHERE NOT EXISTS
+      (
+          SELECT 1
+          FROM dbo.BusinessTypeQuestionTemplates existing
+          WHERE existing.BusinessType = q.BusinessType
+            AND existing.QuestionText = q.QuestionText
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      IF OBJECT_ID('dbo.TenantBookingHandoffSettings', 'U') IS NOT NULL
+      BEGIN
+          INSERT INTO dbo.ActionHandoffs
+          (
+              TenantId,
+              ActionType,
+              Label,
+              ServiceName,
+              ActionUrl,
+              TriggerKeywords,
+              IsEnabled,
+              CreatedAt,
+              UpdatedAt
+          )
+          SELECT
+              b.TenantId,
+              'Booking',
+              'Book Playzone',
+              COALESCE(NULLIF(b.ServiceName, ''), 'Kids Playzone Booking'),
+              b.BookingUrl,
+              'book,booking,playzone,play zone,slot,kids,kid,children,reserve',
+              b.IsEnabled,
+              GETDATE(),
+              GETDATE()
+          FROM dbo.TenantBookingHandoffSettings b
+          WHERE b.IsEnabled = 1
+            AND NOT EXISTS
+            (
+                SELECT 1
+                FROM dbo.ActionHandoffs a
+                WHERE a.TenantId = b.TenantId
+                  AND a.ActionType = 'Booking'
+            );
+      END
+info: WhatsAppAIBusiness.Api.Services.DatabaseSchemaInitializer[0]
+      Database schema initializer completed. script=12_GenericMultiBusinessPlatform.sql
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5191
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: \\WIN-L5P4VHG1LF0\Students$\UT010308\AI Chatbot\WhatsAppAIBusiness.Api
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (87ms) [Parameters=[@__cleanVerifyToken_0='?' (Size = 200)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [w].[WhatsAppSettingId], [w].[AccessToken], [w].[CreatedAt], [w].[IsConnected], [w].[PhoneNumberId], [w].[TenantId], [w].[UpdatedAt], [w].[VerifyToken], [w].[WebhookUrl], [w].[WhatsAppBusinessAccountId]
+      FROM [WhatsAppSettings] AS [w]
+      WHERE LTRIM(RTRIM([w].[VerifyToken])) = @__cleanVerifyToken_0
+info: WhatsAppAIBusiness.Api.Controllers.WhatsAppWebhookController[0]
+      WhatsApp webhook verification request. mode=subscribe receivedVerifyTokenLength=15 expectedVerifyTokenLength=15 tokenMatches=True settingFound=False
+info: WhatsAppAIBusiness.Api.Controllers.WhatsAppWebhookController[0]
+      WhatsApp webhook verified successfully with appsettings fallback token.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__cleanVerifyToken_0='?' (Size = 200)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [w].[WhatsAppSettingId], [w].[AccessToken], [w].[CreatedAt], [w].[IsConnected], [w].[PhoneNumberId], [w].[TenantId], [w].[UpdatedAt], [w].[VerifyToken], [w].[WebhookUrl], [w].[WhatsAppBusinessAccountId]
+      FROM [WhatsAppSettings] AS [w]
+      WHERE LTRIM(RTRIM([w].[VerifyToken])) = @__cleanVerifyToken_0
+info: WhatsAppAIBusiness.Api.Controllers.WhatsAppWebhookController[0]
+      WhatsApp webhook verification request. mode=subscribe receivedVerifyTokenLength=15 expectedVerifyTokenLength=15 tokenMatches=True settingFound=False
+info: WhatsAppAIBusiness.Api.Controllers.WhatsAppWebhookController[0]
+      WhatsApp webhook verified successfully with appsettings fallback token.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__cleanVerifyToken_0='?' (Size = 200)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [w].[WhatsAppSettingId], [w].[AccessToken], [w].[CreatedAt], [w].[IsConnected], [w].[PhoneNumberId], [w].[TenantId], [w].[UpdatedAt], [w].[VerifyToken], [w].[WebhookUrl], [w].[WhatsAppBusinessAccountId]
+      FROM [WhatsAppSettings] AS [w]
+      WHERE LTRIM(RTRIM([w].[VerifyToken])) = @__cleanVerifyToken_0
+info: WhatsAppAIBusiness.Api.Controllers.WhatsAppWebhookController[0]
+      WhatsApp webhook verification request. mode=subscribe receivedVerifyTokenLength=15 expectedVerifyTokenLength=15 tokenMatches=True settingFound=False
+info: WhatsAppAIBusiness.Api.Controllers.WhatsAppWebhookController[0]
+      WhatsApp webhook verified successfully with appsettings fallback token.
